@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para ti 💌</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #9070B5, #b89ee2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe Script', cursive;
+    color: #fff;
+    overflow: hidden;
+  }
+
+  .carta {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 500px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+    animation: fadeIn 3s ease;
+  }
+
+  h1 {
+    font-size: 2.2em;
+    margin-bottom: 20px;
+  }
+
+  p {
+    font-size: 1.2em;
+    line-height: 1.6em;
+    animation: fadeText 6s ease forwards;
+    opacity: 0;
+  }
+
+  @keyframes fadeText {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* Corazones flotantes 💕 */
+  .heart {
+    position: absolute;
+    color: #ffb6c1;
+    font-size: 24px;
+    animation: float 6s infinite ease-in;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(100vh) scale(0.5); opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="carta">
+  <h1>Para Anapaula 🖤</h1>
+  <p>
+    A veces no hacen falta muchas palabras para decirte cuánto te pienso,  
+    cuánto te extraño, y cuánto deseo que estés bien.  
+    <br><br>
+    Cada latido, cada pensamiento y cada sonrisa mía lleva un poco de ti.
+    <br><br>     	
+    — Con amor, Diego 💌
+  </p>
+</div>
+
+<script>
+  // Generar corazones flotantes
+  const numHearts = 20;
+  for (let i = 0; i < numHearts; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.textContent = "💜";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+    heart.style.fontSize = (16 + Math.random() * 24) + "px";
+    document.body.appendChild(heart);
+  }
+</script>
+
+</body>
+</html>
